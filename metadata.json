@@ -1,0 +1,5 @@
+{
+  "name": "RailConnect: Railway Reservation System",
+  "description": "A comprehensive railway reservation system with train search, seat booking, PNR status, and admin management.",
+  "requestFramePermissions": []
+}

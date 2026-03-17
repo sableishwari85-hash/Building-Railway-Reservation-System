@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Train": {
+      "title": "Train",
+      "description": "Train details and schedule",
+      "type": "object",
+      "properties": {
+        "trainNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "source": { "type": "string" },
+        "destination": { "type": "string" },
+        "departureTime": { "type": "string" },
+        "arrivalTime": { "type": "string" },
+        "runsOn": { "type": "array", "items": { "type": "string" } },
+        "classes": {
+          "type": "object",
+          "properties": {
+            "SL": { "type": "object", "properties": { "price": { "type": "number" }, "totalSeats": { "type": "number" } } },
+            "3A": { "type": "object", "properties": { "price": { "type": "number" }, "totalSeats": { "type": "number" } } },
+            "2A": { "type": "object", "properties": { "price": { "type": "number" }, "totalSeats": { "type": "number" } } }
+          }
+        }
+      },
+      "required": ["trainNumber", "name", "source", "destination"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Ticket booking details",
+      "type": "object",
+      "properties": {
+        "pnr": { "type": "string" },
+        "userId": { "type": "string" },
+        "trainId": { "type": "string" },
+        "trainNumber": { "type": "string" },
+        "trainName": { "type": "string" },
+        "journeyDate": { "type": "string", "format": "date" },
+        "classType": { "type": "string" },
+        "passengers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "age": { "type": "number" },
+              "gender": { "type": "string" }
+            }
+          }
+        },
+        "totalFare": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pnr", "userId", "trainId", "journeyDate", "classType", "passengers", "status"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "Collection of user profiles" },
+    "trains": { "schema": "Train", "description": "Collection of available trains" },
+    "bookings": { "schema": "Booking", "description": "Collection of ticket bookings" }
+  }
+}
